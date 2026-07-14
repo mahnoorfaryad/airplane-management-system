@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airplane Management System - Departures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <div class="bg-slate-900 text-white w-64 space-y-6 py-7 px-2 absolute inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-200 ease-in-out z-20" id="sidebar">
+        <div class="text-white flex items-center space-x-2 px-4 justify-between">
+            <span class="text-2xl font-extrabold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-plane-departure text-sky-400"></i> U-Aero
+            </span>
+            <button class="md:hidden" onclick="toggleSidebar()">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <nav class="space-y-2 px-2">
+            <a href="index.html" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-800 hover:text-sky-400">
+                <i class="fa-solid fa-chart-line mr-2"></i> Dashboard
+            </a>
+            <a href="tickets.html" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-800 hover:text-sky-400">
+                <i class="fa-solid fa-ticket mr-2"></i> Tickets
+            </a>
+            <a href="departures.html" class="block py-2.5 px-4 rounded transition duration-200 bg-sky-600 text-white font-semibold">
+                <i class="fa-solid fa-plane-departure mr-2"></i> Departures
+            </a>
+            <a href="arrivals.html" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-800 hover:text-sky-400">
+                <i class="fa-solid fa-plane-arrival mr-2"></i> Arrivals
+            </a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="flex-1 flex flex-col overflow-y-auto">
+        <!-- HEADER -->
+        <header class="bg-white shadow-sm py-4 px-6 flex justify-between items-center border-b border-gray-200">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden text-gray-500 focus:outline-none" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+                <h1 class="text-2xl font-bold text-gray-800">Departure Board</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-gray-500">Welcome, Admin</span>
+                <div class="w-8 h-8 rounded-full bg-sky-500 flex items-center justify-center text-white font-bold">A</div>
+            </div>
+        </header>
+
+        <!-- BODY CONTENT -->
+        <main class="p-6 space-y-6 flex-grow">
+            <!-- TERMINAL ADVISORY NOTIFICATION -->
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg shadow-sm">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-circle-exclamation text-amber-500 text-lg"></i>
+                    <p class="text-sm text-amber-800 font-medium">Terminal 2 Runway maintenance scheduled from 11:00 PM tonight. Expect delay coordinates on selected flights.</p>
+                </div>
+            </div>
+
+            <!-- DEPARTURES TABLE -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                    <h2 class="text-lg font-bold text-gray-800">Scheduled Outbound Flights</h2>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Gate Operations Active</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                                <th class="px-6 py-3 font-semibold">Time</th>
+                                <th class="px-6 py-3 font-semibold">Flight</th>
+                                <th class="px-6 py-3 font-semibold">Destination</th>
+                                <th class="px-6 py-3 font-semibold">Gate</th>
+                                <th class="px-6 py-3 font-semibold">Terminal</th>
+                                <th class="px-6 py-3 font-semibold">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                            <tr>
+                                <td class="px-6 py-4 font-mono font-semibold">12:30 PM</td>
+                                <td class="px-6 py-4 font-bold text-sky-600">PK-302</td>
+                                <td class="px-6 py-4">Karachi (KHI)</td>
+                                <td class="px-6 py-4">Gate 04</td>
+                                <td class="px-6 py-4">T1</td>
+                                <td class="px-6 py-4"><span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-xs font-semibold"><i class="fa-solid fa-hourglass-half mr-1"></i> Boarding</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono font-semibold">01:15 PM</td>
+                                <td class="px-6 py-4 font-bold text-sky-600">EY-241</td>
+                                <td class="px-6 py-4">Abu Dhabi (AUH)</td>
+                                <td class="px-6 py-4">Gate 11</td>
+                                <td class="px-6 py-4">T2</td>
+                                <td class="px-6 py-4"><span class="bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full text-xs font-semibold"><i class="fa-solid fa-plane mr-1"></i> Active</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-mono font-semibold">02:15 PM</td>
+                                <td class="px-6 py-4 font-bold text-sky-600">PK-785</td>
+                                <td class="px-6 py-4">London (LHR)</td>
+                                <td class="px-6 py-4">Gate 09</td>
+                                <td class="px-6 py-4">T1</td>
+                                <td class="px-6 py-4"><span class="bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full text-xs font-semibold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Delayed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-slate-900 text-gray-400 py-6 px-6 text-center text-sm border-t border-slate-800">
+            <p>&copy; 2026 U Devs Internship Assignment. All Rights Reserved.</p>
+            <p class="text-xs text-gray-500 mt-1">Assigned by: Usama Aslam, CEO & Founder</p>
+        </footer>
+    </div>
+
+    <!-- SIDEBAR TOGGLE SCRIPT FOR MOBILE -->
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+    </script>
+</body>
+</html>
